@@ -4,15 +4,15 @@ let
 in
 {
   services.ollama = {
-    package = pkgs-unstable.ollama;
+    package = pkgs-unstable.ollama-cuda;
     enable = true;
-    # listenAddress = "127.0.0.1:${toString portNumber}";
+    environmentVariables = {
+      CUDA_DEVICE_ORDER = "PCI_BUS_ID";
+    };
     port = portNumber;
-    home = "/ollama";
-    models = "/ollama";
-    # writablePaths = [ "/ollama" ];
-    # sandbox = true;
-    acceleration = "cuda";
+    home = "/mnt/storage/ollama";
+    user = "ollama";
+    group = "ollama";
   };
   services.traefik-wrapper.service-definitions = builtins.listToAttrs [
     {

@@ -24,8 +24,9 @@
     services-sonarr
     services-syncthing
     services-vaultwarden
-    # services-ollama
-    # services-openwebui
+    services-ollama
+    services-openwebui
+    services-llama-cpp
     services-immich
     services-collabora
     monitoring-scrutiny
@@ -45,7 +46,7 @@
   ];
 
   services.tlp.settings.USB_DENYLIST = "1a86:55d4";
-
+  # Needed for local deployment of nixos configurations via nixinate.
   # _module.args = {
   #   nixinate = {
   #     host = "192.168.1.101";
@@ -58,15 +59,19 @@
   # nixpkgs.config.allowUnsupportedSystem = true; 
 
   # Use the systemd-boot EFI boot loader.
-  boot.initrd.kernelModules = [ "amdgpu" ]; # "nvidia" ];
+  # boot.initrd.kernelModules = [ "nvidia" "amdgpu" ];
   # boot.extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  services.xserver.videoDrivers = [
-    # "nvidia"
-    "amdgpu"
-  ];
+  boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+  };
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -137,6 +142,8 @@
     smartmontools
     zfs
     rsync
+    pciutils
+    usbutils
   ];
 
   users.groups.media = { };
