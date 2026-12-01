@@ -1,10 +1,10 @@
-{ pkgs, ... }:
+{ pkgs-unstable, ... }:
 let
-  portNumber = 1398;
+  portNumber = 1399;
 in
 {
   services.open-webui = {
-    package = pkgs.open-webui;
+    package = pkgs-unstable.open-webui;
     enable = true;
     port = portNumber;
   };
