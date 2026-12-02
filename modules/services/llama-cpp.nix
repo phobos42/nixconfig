@@ -1,13 +1,20 @@
 { pkgs-unstable, ... }:
 let
   portNumber = 11435;
+  llama-cpp-cuda = (pkgs-unstable.llama-cpp.override { cudaSupport = true; }).overrideAttrs (old: {
+    cmakeFlags =
+      builtins.filter
+        (flag: builtins.match "-DCMAKE_CUDA_ARCHITECTURES=.*" flag == null)
+        old.cmakeFlags
+      ++ [ "-DCMAKE_CUDA_ARCHITECTURES=75" ];
+  });
 in
 {
   environment.systemPackages = [
-    (pkgs-unstable.llama-cpp.override { cudaSupport = true; })
+    llama-cpp-cuda
   ];
   services.llama-cpp = {
-    package = pkgs-unstable.llama-cpp-cuda;
+    package = llama-cpp-cuda;
     enable = true;
    
     port = portNumber;

@@ -139,7 +139,7 @@ with lib;
 
       script = ''
         echo Determining region...
-        serverlist='https://serverlist.piaservers.net/vpninfo/servers/v4'
+        serverlist='https://serverlist.piaservers.net/vpninfo/servers/v7'
         blacklistedHosts='${builtins.toJSON cfg.blacklistedHosts}'
         
         # Retry fetching server list with exponential backoff
@@ -225,7 +225,9 @@ $time $regionID $serverIP"
           >&2 echo "PIA TLS certificate is not a valid X.509 certificate: ${cfg.certificateFile}"
           exit 1
         fi
-        tokenResponse="$(curl -sS --show-error --connect-timeout 15 \
+        tokenResponse="$(curl -sS --show-error --fail-with-body \
+          --connect-timeout 15 --max-time 30 \
+          --retry 4 --retry-delay 2 --retry-max-time 60 --retry-connrefused \
           --connect-to "$meta_hostname::$meta_ip" \
           --cacert "${cfg.certificateFile}" \
           -u "$PIA_USER:$PIA_PASS" \

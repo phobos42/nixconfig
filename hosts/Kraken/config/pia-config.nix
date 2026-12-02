@@ -7,7 +7,7 @@ in
   imports = with inputs.self.nixosModules; [ services-pia-vpn ];
   services = {
     pia-vpn = {
-      enable = true;
+      enable = false;
       certificateFile = "${config.sops.secrets.piacert.path}";
       environmentFile = "${config.sops.secrets.piaenv.path}";
       portForward = {
@@ -18,9 +18,9 @@ in
       };
       maxLatency = 0.5;
       blacklistedHosts = [
-        "Server-11697-2a"
+        "Server-11697-3a"
       ];
-      region = "US East";
+      region = "US Chicago";
     };
   };
   sops.secrets = {

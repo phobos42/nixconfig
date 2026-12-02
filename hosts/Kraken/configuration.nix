@@ -4,7 +4,7 @@
     ./hardware-configuration.nix
     ./disks.nix
     ./config/traefik-config.nix
-    ./config/pia-config.nix
+    ./config/pia-openvpn-config.nix
     ./config/sops.nix
     ./config/networkconfig.nix
     users-box
@@ -78,7 +78,7 @@
   };
 
   nixpkgs.config.permittedInsecurePackages =
-    [ "dotnet-sdk-6.0.428" "aspnetcore-runtime-6.0.36" "python3.12-ecdsa-0.19.1" "docker-28.5.2" "immich-2.7.5"];
+    [ "dotnet-sdk-6.0.428" "aspnetcore-runtime-6.0.36" "python3.12-ecdsa-0.19.1" "docker-28.5.2" "immich-2.7.5" "libreoffice-25.04.9-4"];
 
   # hardware.nvidia = {
   #   # Modesetting is required.
