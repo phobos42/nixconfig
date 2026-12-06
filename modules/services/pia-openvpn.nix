@@ -47,6 +47,7 @@ with lib;
           -e '/^[[:space:]]*ncp-disable[[:space:]]*$/d' \
           -e '/^[[:space:]]*auth-user-pass[[:space:]]*$/d' \
           ${cfg.configFile} > ${profileFile}
+        printf '\nroute-nopull\n' >> ${profileFile}
       '';
     };
   };
