@@ -12,11 +12,10 @@ in
         enable = false;
         termination = true;
       };
-
-      # Listen on loopback interface only, and accept requests from ::1
+      # Listen on loopback interface only, and accept requests from localhost
       net = {
         listen = "loopback";
-        post_allow.host = ["::1"];
+        post_allow.host = [ "127.0.0.1" "::1" ];
       };
 
       # Restrict loading documents from WOPI Host nextcloud.example.com
@@ -26,6 +25,20 @@ in
       };
     };
   };
+
+  sops.templates."collabora-server-name.env" = {
+    content = ''
+      server_name=collabora.${config.sops.placeholder.base_domain}
+    '';
+    owner = "cool";
+    group = "cool";
+    mode = "0440";
+    restartUnits = [ "coolwsd.service" ];
+  };
+
+  systemd.services.coolwsd.serviceConfig.EnvironmentFile = [
+    config.sops.templates."collabora-server-name.env".path
+  ];
 
   systemd.services.nextcloud-config-collabora = let
     inherit (config.services.nextcloud) occ;
@@ -42,9 +55,9 @@ in
     requires = ["coolwsd.service"];
     script = ''
       ${occ}/bin/nextcloud-occ config:app:set richdocuments wopi_url --value ${lib.escapeShellArg wopi_url}
-      ${occ}/bin/nextcloud-occ config:app:set richdocuments public_wopi_url --value "https://collabora.''${BASE_DOMAIN}"
       ${occ}/bin/nextcloud-occ config:app:set richdocuments wopi_allowlist --value ${lib.escapeShellArg wopi_allowlist}
       ${occ}/bin/nextcloud-occ richdocuments:setup
+      ${occ}/bin/nextcloud-occ config:app:set richdocuments public_wopi_url --value "https://collabora.''${BASE_DOMAIN}"
     '';
     serviceConfig = {
       Type = "oneshot";
