@@ -54,13 +54,6 @@ in
 
     };
     appstoreEnable = true;
-    extraAppsEnable = true;
-    extraApps = with config.services.nextcloud.package.packages.apps; {
-      inherit
-        # ... other apps
-        richdocuments # Collabora Online for Nextcloud - https://apps.nextcloud.com/apps/richdocuments
-        ;
-    };
   };
 
   systemd.services."nextcloud-setup".serviceConfig = {
