@@ -41,6 +41,7 @@
     services-homeassistant
     services-mosquitto
     services-esphome
+    services-paperless
     ./config/zwavejs.nix
     ./config/zrepl-config.nix
   ];

@@ -12,12 +12,13 @@ let
       });
     };
   };
-  immichMachineLearning = pkgs.immich-machine-learning.override {
-    python3 = python;
-  };
-  immichPackage = pkgs.immich.override {
-    immich-machine-learning = immichMachineLearning;
-  };
+  immichPackage = pkgs.immich.overrideAttrs (oldAttrs: {
+    passthru = oldAttrs.passthru // {
+      machine-learning = oldAttrs.passthru.machine-learning.override {
+        python3 = python;
+      };
+    };
+  });
 in
 {
   services.immich = {
