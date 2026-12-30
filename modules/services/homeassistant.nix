@@ -94,13 +94,6 @@ in {
         requires_auth = true;
       };
 
-      http = {
-        # server_host = "::1";
-        trusted_proxies = [ "192.168.1.0/24" ];
-        use_x_forwarded_for = true;
-        server_port = portNumber;
-
-      };
     };
     customComponents = [
 
